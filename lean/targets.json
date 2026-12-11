@@ -24,6 +24,30 @@
           "value": "猜想研究根处的一条带噪声投票观测序列是否足以区分有限连通有根图的同构类型，已知中心为根的星图存在歧义。它要求对每个给定图对和每个允许的固定噪声值实现渐近可靠的区分。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints of the noise interval are excluded. Root existence excludes empty graphs, and the neighbor hypothesis excludes the isolated singleton. At time zero the transition product is empty. An edge is centered at either endpoint.",
+        "correspondence": {
+          "conclusion": "For each admissible pair and fixed common noise there is one root-history classifier at each horizon such that the probabilities of the correct labels on the two graphs both tend to one.",
+          "correspondence": "Numbering vertices allows finite sums without changing the model. The binary labels encode membership in the disjoint acceptance sets. The eventual inequalities express convergence of the two success probabilities to one.",
+          "definitions": "Rooted isomorphism preserves adjacency and the root. A centered star consists exactly of the edges from the root to every other vertex. Finite history probabilities use the fair initial law and the synchronous site kernel.",
+          "hypotheses": "Both graphs are finite, connected, rooted and simple, with all vertices having a neighbor. The two graphs are nonisomorphic as rooted graphs, the noise is shared and strictly between zero and one, and the pair is not made up of two centered stars.",
+          "reviewer": "site-review-kTNUf1j_yy4Ak68WAkI1AGO8EnXU3Mr1QkFMBpra9Fs",
+          "scope": "The target covers the finite rooted main conjecture. Section Seven also contains separately posed variants concerning noise dependence, restricted families and infinite or different models. The distinct repetition variance question is in Section Two dot Two.",
+          "source_statement": "Section One on pages two and three defines the model and the test, and states the conjecture after Theorem One dot Four. The opening of Section Seven on page thirty-three repeats it for nonisomorphic rooted graphs."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the graph predicates and weights locally. The source comparison uses the arXiv version of the paper and requires no Trureturing theorem or additional probability-space assumptions.",
+        "domains": "The graph cardinalities are independent natural numbers. Time runs through the natural numbers starting at zero, opinions are bits, and the noise and probability tolerances are real numbers.",
+        "evidence": {
+          "audit_sha256": "a66c309df462ab6f963364810043e890171b4569772741854f42c93719a4dd1a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf1c44e9f28bf8ef205386a2f740c3e331241288cd365a9ca3b1d645b58c61e4"
+        },
+        "nonvacuity": "The rooted one-edge graph and a rooted triangle give two different eligible graphs at a common interior noise value. A path on three vertices rooted at an endpoint versus the center gives two distinct rooted types on a single underlying graph.",
+        "preparer": "site-publication-1e4a9f48949c4587e7ec33068bc259b5e9ff3ca6",
+        "reviewer": "site-review-kTNUf1j_yy4Ak68WAkI1AGO8EnXU3Mr1QkFMBpra9Fs",
+        "source_sha256": "83501db4eb6a90ffe2f85411ffab6c7bda3de2e0d58e3543503a34f30aa8e527",
+        "target_digest": "66a16bc68883fbf08c9036352df17f2dd7c36cf4ae17524432974658490a7c66"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "1e4a9f48949c4587e7ec33068bc259b5e9ff3ca6",
         "sha256": "83501db4eb6a90ffe2f85411ffab6c7bda3de2e0d58e3543503a34f30aa8e527"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "66a16bc68883fbf08c9036352df17f2dd7c36cf4ae17524432974658490a7c66"
     }
   }
