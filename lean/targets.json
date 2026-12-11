@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055255-6209-NoisyVoterDistinguishesFiniteRootedGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(G_1,u_1)$ and $(G_2,u_2)$ be finite connected rooted simple graphs, with at least one neighbor at every vertex. Assume that the two rooted graphs are non-isomorphic and that they are not both stars rooted at their centers.\n\nThe conjecture is that, for every common noise parameter $\\varepsilon\\in(0,1)$, these rooted graphs are distinguishable by the discrete-time noisy voter model defined below. In precise terms, writing $X_i^{(j)}(w)$ for the opinion at time $i$ and vertex $w$ of the model on $G_j$, there exists a sequence of classifiers\n$$c_t:\\{0,1\\}^{t+1}\\longrightarrow\\{0,1\\},\\qquad t\\geq 0,$$\nsuch that\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_1,\\varepsilon}\\bigl(c_t(X_0^{(1)}(u_1),\\ldots,X_t^{(1)}(u_1))=1\\bigr)=1,$$\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_2,\\varepsilon}\\bigl(c_t(X_0^{(2)}(u_2),\\ldots,X_t^{(2)}(u_2))=0\\bigr)=1.$$\nThe same classifier at each time is used for both graphs. It may depend on the pair of rooted graphs and their common noise parameter.",
+          "title": "Does the noisy voter model distinguish finite rooted graphs other than centered stars?",
+          "value": "The conjecture asks whether one noisy voter observation stream at a root identifies any finite connected rooted graph up to rooted isomorphism, with the known centered-star ambiguity. It concerns asymptotic discrimination for each given pair at every admissible fixed noise value."
+        },
+        "zh": {
+          "statement": "设 $(G_1,u_1)$ 与 $(G_2,u_2)$ 为有限连通有根简单图，每个顶点至少有一个邻点。假设两张有根图不同构，且它们并非都是以中心为根的星图。\n\n猜想断言，对每一个共同的噪声参数 $\\varepsilon\\in(0,1)$，下述离散时间带噪声投票模型均可区分这对有根图。精确地说，记 $X_i^{(j)}(w)$ 为图 $G_j$ 上模型在时刻 $i$、顶点 $w$ 处的意见，则存在一列分类函数\n$$c_t:\\{0,1\\}^{t+1}\\longrightarrow\\{0,1\\},\\qquad t\\geq 0,$$\n满足\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_1,\\varepsilon}\\bigl(c_t(X_0^{(1)}(u_1),\\ldots,X_t^{(1)}(u_1))=1\\bigr)=1,$$\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_2,\\varepsilon}\\bigl(c_t(X_0^{(2)}(u_2),\\ldots,X_t^{(2)}(u_2))=0\\bigr)=1.$$\n每个时刻对两张图采用同一个分类函数。它可以依赖于给定的有根图对及共同噪声参数。",
+          "title": "带噪声投票模型能否区分除中心为根的星图对外的有限有根图？",
+          "value": "猜想研究根处的一条带噪声投票观测序列是否足以区分有限连通有根图的同构类型，已知中心为根的星图存在歧义。它要求对每个给定图对和每个允许的固定噪声值实现渐近可靠的区分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Hagai Helman Tov",
+          "Maksim Zhukovskii"
+        ],
+        "locator": "Section One, pages two and three, for the model, distinguishability definition and conjecture. Section Seven, opening paragraph on page thirty-three, restates the conjecture. Theorem Six dot One, first part and its proof on pages twenty-seven through twenty-nine, establishes the centered-star exception. All pages refer to the arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Benjamini, Helman Tov and Zhukovskii propose the conjecture and prove distinguishability for several graph families, including complete graphs and cycles. The first part of their Theorem Six dot One proves indistinguishability for pairs of stars rooted at their centers.",
+        "revision": "1e4a9f48949c4587e7ec33068bc259b5e9ff3ca6",
+        "sha256": "83501db4eb6a90ffe2f85411ffab6c7bda3de2e0d58e3543503a34f30aa8e527"
+      },
+      "state": "preparing",
+      "target_digest": "66a16bc68883fbf08c9036352df17f2dd7c36cf4ae17524432974658490a7c66"
+    }
+  }
 }
