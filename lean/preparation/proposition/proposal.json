@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(G_1,u_1)$ and $(G_2,u_2)$ be finite connected rooted simple graphs, with at least one neighbor at every vertex. Assume that the two rooted graphs are non-isomorphic and that they are not both stars rooted at their centers.",
+      "id": "finite-connected-rooted-pair",
+      "lean_fragment": "    ∀ (n m : ℕ) (G : SimpleGraph (Fin n)) (H : SimpleGraph (Fin m))\n      (u : Fin n) (v : Fin m) (ε : ℝ),\n      G.Connected →\n      H.Connected →\n      (∀ a : Fin n, ∃ b : Fin n, G.Adj a b) →\n      (∀ a : Fin m, ∃ b : Fin m, H.Adj a b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An isomorphism of rooted graphs is a bijection of their vertex sets preserving adjacency in both directions and taking the first root to the second.",
+      "id": "rooted-nonisomorphism",
+      "lean_fragment": "  let rootedIso : (n m : ℕ) → SimpleGraph (Fin n) →\n      SimpleGraph (Fin m) → Fin n → Fin m → Prop :=\n    fun n m G H u v =>\n      ∃ e : Fin n ≃ Fin m, e u = v ∧\n        (∀ a b : Fin n, G.Adj a b ↔ H.Adj (e a) (e b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A star rooted at its center has as its edges exactly the unordered pairs consisting of the root and one other vertex. The one-edge graph qualifies with either vertex as its root.",
+      "id": "centered-star-exception",
+      "lean_fragment": "  let centeredStar : (n : ℕ) → SimpleGraph (Fin n) → Fin n → Prop :=\n    fun n G u =>\n      ∀ a b : Fin n, G.Adj a b ↔\n        (a = u ∧ b ≠ u) ∨ (b = u ∧ a ≠ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that, for every common noise parameter $\\varepsilon\\in(0,1)$, these rooted graphs are distinguishable by the discrete-time noisy voter model defined below.",
+      "id": "shared-admissible-noise",
+      "lean_fragment": "      0 < ε → ε < 1 →\n      ¬ rootedIso n m G H u v →\n      ¬ (centeredStar n G u ∧ centeredStar m H v) →\n      ∃ decide : (t : ℕ) → (Fin (t + 1) → Bool) → Bool,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On a graph $G$, the initial opinions $X_0(w)$ are independent fair bits. At each positive integer time and at every vertex, independently over vertices and times and of the initial opinions, the vertex refreshes with probability $\\varepsilon$ to an independent fair bit, or with probability $1-\\varepsilon$ copies the previous-time opinion of a uniformly chosen neighbor. All updates at a given time are synchronous. Let $N_G(v)$ be the set of neighbors of $v$. For a configuration $x:V(G)\\to\\{0,1\\}$ and a bit $b$, the conditional probability of the next opinion at $v$ being $b$ is\n$$q_{G,\\varepsilon}(x;v,b)=\\frac{\\varepsilon}{2}+(1-\\varepsilon)\\frac{\\lvert\\{w\\in N_G(v):x(w)=b\\}\\rvert}{\\lvert N_G(v)\\rvert}.$$",
+      "id": "synchronous-site-kernel",
+      "lean_fragment": "  let siteProbability : (n : ℕ) → SimpleGraph (Fin n) → ℝ →\n      (Fin n → Bool) → Fin n → Bool → ℝ :=\n    fun n G ε x v b =>\n      ε / 2 + (1 - ε) *\n        (((Finset.univ.filter (fun w : Fin n => G.Adj v w ∧ x w = b)).card : ℝ) /\n          ((Finset.univ.filter (fun w : Fin n => G.Adj v w)).card : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $x_i$ for a full configuration at time $i$, independence and the synchronous rule give the history probability\n$$\\mathbb{P}_{G,\\varepsilon}(X_0=x_0,\\ldots,X_t=x_t)=2^{-\\lvert V(G)\\rvert}\\prod_{i=0}^{t-1}\\prod_{v\\in V(G)}q_{G,\\varepsilon}(x_i;v,x_{i+1}(v)).$$",
+      "id": "configuration-history-law",
+      "lean_fragment": "    fun n G u ε t decide label =>\n      (Finset.univ : Finset (Fin (t + 1) → Fin n → Bool)).sum\n        (fun x =>\n          if decide (fun i => x i u) = label then\n            (1 / 2 : ℝ) ^ n *\n              (Finset.univ : Finset (Fin t)).prod (fun i =>\n                (Finset.univ : Finset (Fin n)).prod (fun v =>\n                  siteProbability n G ε (x i.castSucc) v (x i.succ v)))\n          else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that, for every common noise parameter $\\varepsilon\\in(0,1)$, these rooted graphs are distinguishable by the discrete-time noisy voter model defined below. In precise terms, writing $X_i^{(j)}(w)$ for the opinion at time $i$ and vertex $w$ of the model on $G_j$, there exists a sequence of classifiers\n$$c_t:\\{0,1\\}^{t+1}\\longrightarrow\\{0,1\\},\\qquad t\\geq 0,$$\nsuch that\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_1,\\varepsilon}\\bigl(c_t(X_0^{(1)}(u_1),\\ldots,X_t^{(1)}(u_1))=1\\bigr)=1,$$\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_2,\\varepsilon}\\bigl(c_t(X_0^{(2)}(u_2),\\ldots,X_t^{(2)}(u_2))=0\\bigr)=1.$$\nThe same classifier at each time is used for both graphs. It may depend on the pair of rooted graphs and their common noise parameter.",
+      "id": "single-sequence-root-only",
+      "lean_fragment": "      ∃ decide : (t : ℕ) → (Fin (t + 1) → Bool) → Bool,\n        ∀ δ : ℝ, 0 < δ →\n          ∃ N : ℕ, ∀ t : ℕ, N ≤ t →\n            1 - δ < prefixProbability n G u ε t (decide t) true ∧\n            1 - δ < prefixProbability m H v ε t (decide t) false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_1,\\varepsilon}\\bigl(c_t(X_0^{(1)}(u_1),\\ldots,X_t^{(1)}(u_1))=1\\bigr)=1,$$\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_2,\\varepsilon}\\bigl(c_t(X_0^{(2)}(u_2),\\ldots,X_t^{(2)}(u_2))=0\\bigr)=1.$$\nThe same classifier at each time is used for both graphs. It may depend on the pair of rooted graphs and their common noise parameter.",
+      "id": "two-success-probabilities",
+      "lean_fragment": "        ∀ δ : ℝ, 0 < δ →\n          ∃ N : ℕ, ∀ t : ℕ, N ≤ t →\n            1 - δ < prefixProbability n G u ε t (decide t) true ∧\n            1 - δ < prefixProbability m H v ε t (decide t) false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The classifier formulation is equivalent to the authors' distinguishability definition using real-valued statistics and two disjoint sets of real values. Given such a statistic, return one precisely when its value belongs to the first set. Given a binary classifier, take the two singleton sets for the two labels. Convergence of both success probabilities to one is equivalent to convergence of the joint success probability to one, by the union bound. The convention here includes the initial observation, as in the discussion of observation vectors in Theorem Six dot One.",
+      "id": "equivalence-with-paper-test",
+      "lean_fragment": "      (Finset.univ : Finset (Fin (t + 1) → Fin n → Bool)).sum\n        (fun x =>\n          if decide (fun i => x i u) = label then\n            (1 / 2 : ℝ) ^ n *\n              (Finset.univ : Finset (Fin t)).prod (fun i =>\n                (Finset.univ : Finset (Fin n)).prod (fun v =>\n                  siteProbability n G ε (x i.castSucc) v (x i.succ v)))\n          else 0)\n  exact\n    ∀ (n m : ℕ) (G : SimpleGraph (Fin n)) (H : SimpleGraph (Fin m))\n      (u : Fin n) (v : Fin m) (ε : ℝ),\n      G.Connected →\n      H.Connected →\n      (∀ a : Fin n, ∃ b : Fin n, G.Adj a b) →\n      (∀ a : Fin m, ∃ b : Fin m, H.Adj a b) →\n      0 < ε → ε < 1 →\n      ¬ rootedIso n m G H u v →\n      ¬ (centeredStar n G u ∧ centeredStar m H v) →\n      ∃ decide : (t : ℕ) → (Fin (t + 1) → Bool) → Bool,\n        ∀ δ : ℝ, 0 < δ →\n          ∃ N : ℕ, ∀ t : ℕ, N ≤ t →\n            1 - δ < prefixProbability n G u ε t (decide t) true ∧\n            1 - δ < prefixProbability m H v ε t (decide t) false",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e4a9f48949c4587e7ec33068bc259b5e9ff3ca6",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks for reliable asymptotic discrimination for each pair of nonisomorphic finite connected rooted graphs and each common admissible fixed noise level, except when both graphs are stars rooted at their centers.",
+      "credit": "Itai Benjamini, Hagai Helman Tov and Maksim Zhukovskii posed the conjecture. Their paper proves the centered star exception and establishes distinguishability for several graph families, including complete graphs and cycles.",
+      "motivation": "The question asks how much a long stream of votes at one vertex can reveal about the finite graph carrying the process. Different centered stars produce the same root observations in law.",
+      "statement": "Let $(G_1,u_1)$ and $(G_2,u_2)$ be finite connected rooted simple graphs, with at least one neighbor at every vertex. Assume that the two rooted graphs are non-isomorphic and that they are not both stars rooted at their centers.\n\nThe conjecture is that, for every common noise parameter $\\varepsilon\\in(0,1)$, these rooted graphs are distinguishable by the discrete-time noisy voter model defined below. In precise terms, writing $X_i^{(j)}(w)$ for the opinion at time $i$ and vertex $w$ of the model on $G_j$, there exists a sequence of classifiers\n$$c_t:\\{0,1\\}^{t+1}\\longrightarrow\\{0,1\\},\\qquad t\\geq 0,$$\nsuch that\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_1,\\varepsilon}\\bigl(c_t(X_0^{(1)}(u_1),\\ldots,X_t^{(1)}(u_1))=1\\bigr)=1,$$\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_2,\\varepsilon}\\bigl(c_t(X_0^{(2)}(u_2),\\ldots,X_t^{(2)}(u_2))=0\\bigr)=1.$$\nThe same classifier at each time is used for both graphs. It may depend on the pair of rooted graphs and their common noise parameter.",
+      "title": "Does the noisy voter model distinguish finite rooted graphs other than centered stars?"
+    },
+    "zh": {
+      "contribution": "对任意一对不同构的有限连通有根图和任意共同的允许固定噪声值，猜想断言能依据根处持续增长的观测历史可靠地区分两图，唯一排除的是两图都以星图中心为根的情形。",
+      "credit": "伊泰·本雅米尼、哈盖·赫尔曼·托夫和马克西姆·茹科夫斯基提出这一猜想。他们证明了中心为根的星图例外，也证明了完全图和圈图等若干图族中的可区分性。",
+      "motivation": "从图上单个根顶点持续观察带噪声的投票结果，能否识别承载该过程的有限图结构？不同的中心根星图在根处产生同分布的观测。",
+      "statement": "设 $(G_1,u_1)$ 与 $(G_2,u_2)$ 为有限连通有根简单图，每个顶点至少有一个邻点。假设两张有根图不同构，且它们并非都是以中心为根的星图。\n\n猜想断言，对每一个共同的噪声参数 $\\varepsilon\\in(0,1)$，下述离散时间带噪声投票模型均可区分这对有根图。精确地说，记 $X_i^{(j)}(w)$ 为图 $G_j$ 上模型在时刻 $i$、顶点 $w$ 处的意见，则存在一列分类函数\n$$c_t:\\{0,1\\}^{t+1}\\longrightarrow\\{0,1\\},\\qquad t\\geq 0,$$\n满足\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_1,\\varepsilon}\\bigl(c_t(X_0^{(1)}(u_1),\\ldots,X_t^{(1)}(u_1))=1\\bigr)=1,$$\n$$\\lim_{t\\to\\infty}\\mathbb{P}_{G_2,\\varepsilon}\\bigl(c_t(X_0^{(2)}(u_2),\\ldots,X_t^{(2)}(u_2))=0\\bigr)=1.$$\n每个时刻对两张图采用同一个分类函数。它可以依赖于给定的有根图对及共同噪声参数。",
+      "title": "带噪声投票模型能否区分除中心为根的星图对外的有限有根图？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055255-6209-NoisyVoterDistinguishesFiniteRootedGraphs",
+  "review_scope": {
+    "boundary_cases": "Both endpoints of the noise interval are excluded. Root existence excludes empty graphs, and the neighbor hypothesis excludes the isolated singleton. At time zero the transition product is empty. An edge is centered at either endpoint.",
+    "correspondence": {
+      "conclusion": "For each admissible pair and fixed common noise there is one root-history classifier at each horizon such that the probabilities of the correct labels on the two graphs both tend to one.",
+      "correspondence": "Numbering vertices allows finite sums without changing the model. The binary labels encode membership in the disjoint acceptance sets. The eventual inequalities express convergence of the two success probabilities to one.",
+      "definitions": "Rooted isomorphism preserves adjacency and the root. A centered star consists exactly of the edges from the root to every other vertex. Finite history probabilities use the fair initial law and the synchronous site kernel.",
+      "hypotheses": "Both graphs are finite, connected, rooted and simple, with all vertices having a neighbor. The two graphs are nonisomorphic as rooted graphs, the noise is shared and strictly between zero and one, and the pair is not made up of two centered stars.",
+      "reviewer": "site-review-kTNUf1j_yy4Ak68WAkI1AGO8EnXU3Mr1QkFMBpra9Fs",
+      "scope": "The target covers the finite rooted main conjecture. Section Seven also contains separately posed variants concerning noise dependence, restricted families and infinite or different models. The distinct repetition variance question is in Section Two dot Two.",
+      "source_statement": "Section One on pages two and three defines the model and the test, and states the conjecture after Theorem One dot Four. The opening of Section Seven on page thirty-three repeats it for nonisomorphic rooted graphs."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the graph predicates and weights locally. The source comparison uses the arXiv version of the paper and requires no Trureturing theorem or additional probability-space assumptions.",
+    "domains": "The graph cardinalities are independent natural numbers. Time runs through the natural numbers starting at zero, opinions are bits, and the noise and probability tolerances are real numbers.",
+    "nonvacuity": "The rooted one-edge graph and a rooted triangle give two different eligible graphs at a common interior noise value. A path on three vertices rooted at an endpoint versus the center gives two distinct rooted types on a single underlying graph.",
+    "preparer": "site-publication-1e4a9f48949c4587e7ec33068bc259b5e9ff3ca6",
+    "reviewer": "site-review-kTNUf1j_yy4Ak68WAkI1AGO8EnXU3Mr1QkFMBpra9Fs",
+    "source_sha256": "83501db4eb6a90ffe2f85411ffab6c7bda3de2e0d58e3543503a34f30aa8e527",
+    "target_digest": "66a16bc68883fbf08c9036352df17f2dd7c36cf4ae17524432974658490a7c66"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Hagai Helman Tov",
+      "Maksim Zhukovskii"
+    ],
+    "locator": "Section One, pages two and three, for the model, distinguishability definition and conjecture. Section Seven, opening paragraph on page thirty-three, restates the conjecture. Theorem Six dot One, first part and its proof on pages twenty-seven through twenty-nine, establishes the centered-star exception. All pages refer to the arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Helman Tov and Zhukovskii propose the conjecture and prove distinguishability for several graph families, including complete graphs and cycles. The first part of their Theorem Six dot One proves indistinguishability for pairs of stars rooted at their centers.",
+    "revision": "1e4a9f48949c4587e7ec33068bc259b5e9ff3ca6",
+    "sha256": "83501db4eb6a90ffe2f85411ffab6c7bda3de2e0d58e3543503a34f30aa8e527"
+  },
+  "source_digest": "83501db4eb6a90ffe2f85411ffab6c7bda3de2e0d58e3543503a34f30aa8e527",
+  "sources": {
+    "README.md": {
+      "sha256": "83501db4eb6a90ffe2f85411ffab6c7bda3de2e0d58e3543503a34f30aa8e527"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let centeredStar : (n : ℕ) → SimpleGraph (Fin n) → Fin n → Prop :=\n    fun n G u =>\n      ∀ a b : Fin n, G.Adj a b ↔\n        (a = u ∧ b ≠ u) ∨ (b = u ∧ a ≠ u)\n  let rootedIso : (n m : ℕ) → SimpleGraph (Fin n) →\n      SimpleGraph (Fin m) → Fin n → Fin m → Prop :=\n    fun n m G H u v =>\n      ∃ e : Fin n ≃ Fin m, e u = v ∧\n        (∀ a b : Fin n, G.Adj a b ↔ H.Adj (e a) (e b))\n  let siteProbability : (n : ℕ) → SimpleGraph (Fin n) → ℝ →\n      (Fin n → Bool) → Fin n → Bool → ℝ :=\n    fun n G ε x v b =>\n      ε / 2 + (1 - ε) *\n        (((Finset.univ.filter (fun w : Fin n => G.Adj v w ∧ x w = b)).card : ℝ) /\n          ((Finset.univ.filter (fun w : Fin n => G.Adj v w)).card : ℝ))\n  let prefixProbability : (n : ℕ) → SimpleGraph (Fin n) →\n      Fin n → ℝ → (t : ℕ) → ((Fin (t + 1) → Bool) → Bool) → Bool → ℝ :=\n    fun n G u ε t decide label =>\n      (Finset.univ : Finset (Fin (t + 1) → Fin n → Bool)).sum\n        (fun x =>\n          if decide (fun i => x i u) = label then\n            (1 / 2 : ℝ) ^ n *\n              (Finset.univ : Finset (Fin t)).prod (fun i =>\n                (Finset.univ : Finset (Fin n)).prod (fun v =>\n                  siteProbability n G ε (x i.castSucc) v (x i.succ v)))\n          else 0)\n  exact\n    ∀ (n m : ℕ) (G : SimpleGraph (Fin n)) (H : SimpleGraph (Fin m))\n      (u : Fin n) (v : Fin m) (ε : ℝ),\n      G.Connected →\n      H.Connected →\n      (∀ a : Fin n, ∃ b : Fin n, G.Adj a b) →\n      (∀ a : Fin m, ∃ b : Fin m, H.Adj a b) →\n      0 < ε → ε < 1 →\n      ¬ rootedIso n m G H u v →\n      ¬ (centeredStar n G u ∧ centeredStar m H v) →\n      ∃ decide : (t : ℕ) → (Fin (t + 1) → Bool) → Bool,\n        ∀ δ : ℝ, 0 < δ →\n          ∃ N : ℕ, ∀ t : ℕ, N ≤ t →\n            1 - δ < prefixProbability n G u ε t (decide t) true ∧\n            1 - δ < prefixProbability m H v ε t (decide t) false\n",
+    "state": "preparing",
+    "target_digest": "66a16bc68883fbf08c9036352df17f2dd7c36cf4ae17524432974658490a7c66"
+  },
+  "target_id": "proposition"
+}

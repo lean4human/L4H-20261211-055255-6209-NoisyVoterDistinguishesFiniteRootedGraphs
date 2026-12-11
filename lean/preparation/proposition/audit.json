@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty vertex set has no root. A singleton without neighbors does not supply a uniform copy choice.",
+      "clause": "finite-connected-rooted-pair",
+      "conclusion": "The domain permits pairs with equal or unequal sizes and includes distinct choices of root in the same graph.",
+      "definitions": "Each finite vertex set can be enumerated by a finite ordinal. A simple graph has symmetric adjacency and no loops.",
+      "dependencies": "Finite ordinal labels serve only as vertex coordinates. Relabeling preserves uniform choice and adjacency.",
+      "hypotheses": "The manuscript and Lean require connectivity and a neighbor at every vertex on both sides.",
+      "nonvacuity": "A rooted edge and a rooted triangle are connected with neighbors and give an eligible pair.",
+      "quantifiers": "Two cardinalities, two graphs, and one root in each graph are quantified independently.",
+      "scope_and_credit": "The conjecture follows Section One and the opening of Section Seven of the authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal cardinalities do not prove rooted isomorphism. Unequal cardinalities preclude the required bijection.",
+      "clause": "rooted-nonisomorphism",
+      "conclusion": "The conclusion is required for distinct rooted isomorphism types, including types with isomorphic underlying graphs.",
+      "definitions": "A bijection must send the first root to the second and preserve and reflect adjacency.",
+      "dependencies": "The test uses only the equivalence of finite vertex sets, the two roots, and adjacency in the input graphs.",
+      "hypotheses": "Line thirty-nine negates exactly this rooted isomorphism predicate after imposing the graph domain.",
+      "nonvacuity": "A path on three vertices rooted at an endpoint and the same path rooted at the middle have distinct rooted types.",
+      "quantifiers": "The forbidden bijection is quantified over all vertex relabelings from the first graph to the second.",
+      "scope_and_credit": "The authors explicitly say non-isomorphic rooted graphs in the opening paragraph of Section Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge qualifies as a centered star with either endpoint as root. A larger star rooted at a leaf fails the predicate.",
+      "clause": "centered-star-exception",
+      "conclusion": "A pair with one centered star still lies in scope when the other graph fails the centered star predicate.",
+      "definitions": "The two adjacency disjuncts give precisely all edges from the root to every other vertex in an undirected graph.",
+      "dependencies": "The exception relies on equality with the given root and on the entire adjacency relation, regardless of labels.",
+      "hypotheses": "Line forty negates the conjunction of the two star predicates, exactly as stated in the manuscript.",
+      "nonvacuity": "A centered star and a triangle illustrate that the exception does not remove every pair containing a star.",
+      "quantifiers": "The star predicate tests every pair of vertices of one input graph relative to its given root.",
+      "scope_and_credit": "The first part of Theorem Six dot One proves identical root prefix laws for centered stars. The authors conjecture that every remaining nonisomorphic pair is distinguishable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero noise voter model and the pure refresh endpoint lie outside the stated open interval.",
+      "clause": "shared-admissible-noise",
+      "conclusion": "For each eligible value the same chosen sequence is applied to both root histories.",
+      "definitions": "The parameter gives the probability of a fresh fair opinion in each update, as defined in Section One.",
+      "dependencies": "The same noise value is passed to both prefix probability expressions on the last two lines.",
+      "hypotheses": "The two strict inequalities in Lean are exactly the open interval for the common noise in the manuscript.",
+      "nonvacuity": "One half is an admissible common noise value and both the refresh branch and copy branch have positive probability.",
+      "quantifiers": "One real noise parameter is universally quantified for the pair before choosing the classifier sequence.",
+      "scope_and_credit": "The almost-every-noise special cases in the paper and the separate noise-dependence question do not alter the conjecture’s quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When no neighbor has the requested bit only the refresh contributes. When all match the copy branch always contributes.",
+      "clause": "synchronous-site-kernel",
+      "conclusion": "The conditional site weight adds half the refresh probability to the copying probability times the matching fraction.",
+      "definitions": "The numerator counts neighbors with the requested previous bit and the denominator counts all neighbors.",
+      "dependencies": "The product over sites in the prefix probability uses this single-site weight for transitions from one whole configuration to the next.",
+      "hypotheses": "The degree is positive by the domain hypotheses. Conditional on the previous configuration the updates are independent across vertices.",
+      "nonvacuity": "Every allowed vertex has an actual copying distribution. A positive fresh probability also gives each next bit positive weight.",
+      "quantifiers": "The same site rule applies at each positive time, each vertex, and for either requested next bit.",
+      "scope_and_credit": "The rule is the finite conditional kernel of the original paper’s synchronous recursion on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At horizon zero the transition product is empty, leaving the fair initial weight and allowing the initial root opinion.",
+      "clause": "configuration-history-law",
+      "conclusion": "The conditional site weights multiply over vertices and consecutive time pairs. Their product times the initial weight is the history law.",
+      "definitions": "The power of one half is the probability of the specified initial configuration, and each subsequent factor comes from a site update.",
+      "dependencies": "The previous and next configurations use consecutive finite time indices. The site weight is the earlier definition.",
+      "hypotheses": "The product formula uses independent fair initial bits and independent update randomness from the manuscript and Section One.",
+      "nonvacuity": "For an admissible graph and admissible noise both bits have positive site weight in every configuration, and the weights normalize.",
+      "quantifiers": "For each horizon the finite sum ranges over all configurations at each time from zero through that horizon.",
+      "scope_and_credit": "The history law unrolls the original paper’s model. It is a definition used for the target’s testing probabilities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At horizon zero the function sees one bit. The convergence requirement imposes success only eventually at a given error tolerance.",
+      "clause": "single-sequence-root-only",
+      "conclusion": "Both probabilities use the same function at a given horizon. Label one denotes the first graph and label zero denotes the second.",
+      "definitions": "Each function accepts a bit at each time position from zero through the horizon and returns a bit.",
+      "dependencies": "The split of the full-history sum by the classifier’s value uses exactly the sequence of bits taken at the chosen root.",
+      "hypotheses": "The decision rule may depend on the two rooted graphs and the common noise but its input consists of root observations only.",
+      "nonvacuity": "The labels have distinct meanings even though the function is shared. Distinct testable graph pairs exist in the stated domain.",
+      "quantifiers": "For each admissible pair and fixed shared noise there exists one sequence of functions indexed by the horizon.",
+      "scope_and_credit": "The authors allow general real statistics. The binary classifier expresses their two disjoint acceptance sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The event for the second graph is output zero. Its probability also tends to one, exactly as in the second display.",
+      "clause": "two-success-probabilities",
+      "conclusion": "Both probabilities converge to one, since they are bounded above by one and eventually exceed one minus every positive tolerance.",
+      "definitions": "Each success probability is the finite sum of the weights of histories classified with the label for the given graph.",
+      "dependencies": "The failure probability for the joint event is bounded by the sum of the two marginal failures. Each marginal success probability is at least the joint success probability.",
+      "hypotheses": "The same tolerance and eventual time threshold are used for both probabilities, with no equality of graph sizes assumed.",
+      "nonvacuity": "A classifier that always chooses the same label gives zero probability of success for the other graph and fails every small tolerance.",
+      "quantifiers": "After the sequence is chosen, each positive tolerance receives a threshold controlling all later natural horizons on both sides.",
+      "scope_and_credit": "This encodes the positive distinguishability conjecture. The paper’s variance result or a separation by one statistic is a different assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper’s displayed dimension notation is read with the stated history convention. The proof of Theorem Six dot One starts at time zero.",
+      "clause": "equivalence-with-paper-test",
+      "conclusion": "Both marginal successes tending to one is equivalent to the paper’s joint criterion by the union bound and marginal containment.",
+      "definitions": "Take the indicator of membership in the first acceptance set. In reverse, use a classifier as a real statistic with two singleton acceptance sets.",
+      "dependencies": "The finite-history distribution provides the two marginals. The criterion needs no choice of coupling between experiments.",
+      "hypotheses": "Disjointness of the acceptance sets ensures success on the second original event implies the second classifier label.",
+      "nonvacuity": "Binary classifiers extend to real-valued tests by assigning values off the bit domain arbitrarily. Only bit inputs carry probability.",
+      "quantifiers": "The test statistic and its two acceptance sets can vary with the horizon, consistently with the order of quantifiers in the target.",
+      "scope_and_credit": "This clause compares the formal definition in Section One to the direct finite-prefix formulation and uses the paper’s own time-zero convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf1c44e9f28bf8ef205386a2f740c3e331241288cd365a9ca3b1d645b58c61e4",
+  "repository": "lean4human/L4H-20261211-055255-6209-NoisyVoterDistinguishesFiniteRootedGraphs",
+  "reviewer_operation": "site-review-kTNUf1j_yy4Ak68WAkI1AGO8EnXU3Mr1QkFMBpra9Fs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages two and three and the opening of Section Seven supply the fixed-noise model, formal distinguishability definition and conjecture. The first part of Theorem Six dot One identifies the excluded centered-star pairs. The clauses cover both rooted graph domains, nonisomorphism, the exact exception, shared noise, the update and prefix laws, the common classifier and both success limits. Binary tests and marginal limits encode the paper’s disjoint acceptance sets and joint success without dropping any conjunct.",
+  "source_digest": "83501db4eb6a90ffe2f85411ffab6c7bda3de2e0d58e3543503a34f30aa8e527",
+  "target_id": "proposition"
+}
